@@ -1,0 +1,95 @@
+/* ============================================================
+   tokens.css — Design tokens del sistema (Material Design 3)
+   Única fuente de verdad para color, tipografía y espaciado.
+   Ningún otro archivo debe declarar colores literales.
+   ============================================================ */
+
+:root {
+  /* --- Color: rol primario --- */
+  --md-primary: #006A6A;
+  --md-primary-container: #B2ECEB;
+  --md-on-primary-container: #00201F;
+
+  /* --- Color: rol advertencia (expediente observado) --- */
+  --md-warning: #7A5900;
+  --md-warning-container: #FFDDB0;
+  --md-warning-container-soft: #FFF2DE;
+  --md-warning-container-alt: #FFEBC7;
+  --md-on-warning-container: #402D00;
+  --md-on-warning-variant: #5B4300;
+
+  /* --- Color: rol éxito (aprobado / sustentación) --- */
+  --md-success: #2E6B43;
+  --md-success-container: #BFEACB;
+  --md-on-success-container: #08210F;
+
+  /* --- Color: rol error (validaciones, plazo crítico) --- */
+  --md-error: #B3261E;
+  --md-error-container: #F9DEDC;
+  --md-on-error-container: #410E0B;
+
+  /* --- Color: rol urgente (expedientes al límite legal) --- */
+  --md-urgente: #BA1A1A;
+  --md-urgente-container: #FFDAD6;
+  --md-on-urgente-container: #410002;
+  --md-urgente-fila: #FFF3F2;
+
+  /* --- Color: superficies y texto --- */
+  --md-background: #DCE6E5;
+  --md-surface: #F4FBFA;
+  --md-surface-container: #E7F2F1;
+  --md-on-surface: #161D1D;
+  --md-on-surface-variant: #3F4948;
+  --md-outline: #6F7979;
+  --md-outline-variant: #BEC9C8;
+  --md-borde-tabla: #C7D2D0;
+  --md-borde-fila: #E2EAE9;
+  --md-riel: #DBE5E3;
+
+  /* --- Tipografía --- */
+  --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, monospace;
+
+  --text-eyebrow: 12px;
+  --text-xs: 11px;
+  --text-sm: 12.5px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 21px;
+  --text-2xl: 26px;
+  --text-display: 42px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* --- Forma (radios MD3) --- */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* --- Espaciado --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 48px;
+
+  /* --- Elevación --- */
+  --elevation-1: 0 1px 3px rgba(0, 0, 0, .12), 0 6px 16px rgba(0, 0, 0, .08);
+  --elevation-2: 0 6px 24px rgba(0, 0, 0, .18), 0 2px 6px rgba(0, 0, 0, .12);
+
+  /* --- Movimiento --- */
+  --motion-fast: 120ms;
+  --motion-base: 220ms;
+  --motion-slow: 320ms;
+  --easing-standard: cubic-bezier(.2, 0, 0, 1);
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal del Estudiante · Convalidación de Prácticas</title>
+  <meta name="description" content="Seguimiento del expediente de prácticas pre-profesionales — UNAMAD, Escuela Profesional de Ingeniería de Sistemas e Informática.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <main class="app">
+    <h1 class="sr-only">Portal del Estudiante — seguimiento del expediente de prácticas</h1>
+    <div class="app__vista" data-vista></div>
+  </main>
+
+  <!-- Diálogo de subsanación -->
+  <div class="modal" data-rol="modal-subsanacion" data-abierto="false"
+       role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal__caja" data-rol="caja">
+      <h2 class="modal__titulo" id="modal-titulo">Subir subsanación</h2>
+      <p class="modal__descripcion">
+        Adjunta el informe corregido que levanta las observaciones registradas por la Comisión.
+        El envío queda registrado con cargo y fecha.
+      </p>
+
+      <div class="campo">
+        <span class="campo__etiqueta" id="etiqueta-archivo">Archivo de subsanación</span>
+
+        <div class="zona-archivo" data-rol="zona-archivo" data-invalido="false"
+             role="button" tabindex="0" aria-describedby="etiqueta-archivo">
+          <p class="zona-archivo__archivo" data-rol="nombre-archivo" hidden></p>
+          <p class="zona-archivo__texto" data-rol="texto-zona">Arrastra tu archivo aquí o pulsa para elegirlo</p>
+          <p class="zona-archivo__texto">PDF o DOCX · máx. 20 MB</p>
+          <input class="sr-only" type="file" accept=".pdf,.docx" data-rol="entrada-archivo"
+                 aria-labelledby="etiqueta-archivo">
+        </div>
+
+        <div class="error-campo" data-rol="error" role="alert" hidden></div>
+      </div>
+
+      <div class="modal__acciones">
+        <button class="boton boton--texto" type="button" data-rol="cancelar">Cancelar</button>
+        <button class="boton boton--advertencia" type="button" data-rol="enviar">Enviar subsanación</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avisos flotantes -->
+  <div class="notificaciones" data-rol="notificaciones" aria-live="polite"></div>
+
+  <!-- Capa de dominio (reglas de negocio, sin DOM) -->
+  <script src="js/dominio/Tonos.js"></script>
+  <script src="js/dominio/EstadosExpediente.js"></script>
+  <script src="js/dominio/CalculadoraPlazos.js"></script>
+  <script src="js/dominio/FormatoNombre.js"></script>
+  <script src="js/dominio/ValidadorSubsanacion.js"></script>
+  <script src="js/dominio/RepositorioMock.js"></script>
+
+  <!-- Capa de interfaz (solo pinta) -->
+  <script src="js/ui/Dom.js"></script>
+  <script src="js/ui/PaletaTonos.js"></script>
+  <script src="js/ui/Stepper.js"></script>
+  <script src="js/ui/Notificaciones.js"></script>
+  <script src="js/ui/ComponentesComunes.js"></script>
+  <script src="js/ui/ModalSubsanacion.js"></script>
+  <script src="js/ui/VistaTrazabilidad.js"></script>
+
+  <!-- Orquestador -->
+  <script src="js/app.js"></script>
+</body>
+</html>

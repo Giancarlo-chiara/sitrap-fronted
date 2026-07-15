@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bandeja de la Comisión Evaluadora · SITRAP</title>
+  <meta name="description" content="Expedientes de prácticas pre-profesionales asignados a la Comisión, ordenados por urgencia según el límite legal de 15 días hábiles.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/bandeja.css">
+</head>
+<body>
+
+  <main class="bandeja">
+    <header class="bandeja__cabecera">
+      <span class="bandeja__reto">RETO B</span>
+      <h1 class="bandeja__titulo">Bandeja de la Comisión Evaluadora</h1>
+      <p class="bandeja__bajada">
+        Expedientes asignados ordenados por urgencia. Los que se acercan al límite legal de
+        <strong>15 días hábiles</strong> suben y se destacan. Haz clic en <strong>Dictaminar</strong>
+        para emitir el dictamen sin salir de la pantalla.
+      </p>
+    </header>
+
+    <div data-bandeja></div>
+  </main>
+
+  <!-- Diálogo de dictamen rápido -->
+  <div class="modal" data-rol="modal-dictamen" data-abierto="false"
+       role="dialog" aria-modal="true" aria-labelledby="dictamen-titulo">
+    <div class="modal__caja dictamen" data-rol="caja">
+
+      <div class="dictamen__cabecera">
+        <div class="dictamen__fila-superior">
+          <div>
+            <div class="eyebrow" id="dictamen-titulo">Dictamen Rápido</div>
+            <div class="dictamen__estudiante" data-rol="estudiante"></div>
+            <div class="dictamen__meta" data-rol="meta"></div>
+          </div>
+          <button class="dictamen__cerrar" type="button" data-rol="cerrar" aria-label="Cerrar el diálogo">✕</button>
+        </div>
+        <div class="dictamen__plazo" data-rol="plazo"></div>
+      </div>
+
+      <div class="dictamen__cuerpo">
+        <div class="dictamen__pregunta" id="pregunta-dictamen">¿Cuál es tu dictamen?</div>
+
+        <div class="dictamen__opciones" role="group" aria-labelledby="pregunta-dictamen">
+          <button class="opcion opcion--aprobado" type="button" data-rol="opcion-aprobado" aria-pressed="false">
+            <span class="opcion__simbolo" aria-hidden="true">✓</span>
+            <span class="opcion__titulo">Aprobado</span>
+            <span class="opcion__nota">Registrar nota</span>
+          </button>
+          <button class="opcion opcion--observado" type="button" data-rol="opcion-observado" aria-pressed="false">
+            <span class="opcion__simbolo" aria-hidden="true">!</span>
+            <span class="opcion__titulo">Observado</span>
+            <span class="opcion__nota">Detallar correcciones</span>
+          </button>
+        </div>
+
+        <!-- Campo variable: nota si es Aprobado, correcciones si es Observado -->
+        <div data-rol="detalle"></div>
+
+        <div class="error-campo" data-rol="error" role="alert" hidden></div>
+
+        <div class="dictamen__acciones">
+          <button class="boton boton--texto" type="button" data-rol="cancelar">Cancelar</button>
+          <button class="boton boton--primario" type="button" data-rol="enviar" disabled>Registrar dictamen</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Avisos flotantes -->
+  <div class="notificaciones" data-rol="notificaciones" aria-live="polite"></div>
+
+  <!-- Capa de dominio (reglas de negocio, sin DOM) -->
+  <script src="js/dominio/Tonos.js"></script>
+  <script src="js/dominio/EstadosExpediente.js"></script>
+  <script src="js/dominio/CalculadoraPlazos.js"></script>
+  <script src="js/dominio/EvaluacionComision.js"></script>
+  <script src="js/dominio/ValidadorDictamen.js"></script>
+  <script src="js/dominio/RepositorioMock.js"></script>
+
+  <!-- Capa de interfaz (solo pinta) -->
+  <script src="js/ui/Dom.js"></script>
+  <script src="js/ui/PaletaTonos.js"></script>
+  <script src="js/ui/Notificaciones.js"></script>
+  <script src="js/ui/VistaBandeja.js"></script>
+  <script src="js/ui/ModalDictamen.js"></script>
+
+  <!-- Orquestador -->
+  <script src="js/bandeja.js"></script>
+</body>
+</html>

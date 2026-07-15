@@ -1,0 +1,27 @@
+/* ============================================================
+   layout.css — Composición interna de la pantalla
+   Solo posiciona; los componentes viven en componentes.css
+   ============================================================ */
+
+.vista__cabecera {
+  padding: var(--space-6) var(--space-7) 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.vista__stepper {
+  padding: 30px var(--space-7) var(--space-6);
+}
+
+.vista__cuerpo {
+  padding: var(--space-1) var(--space-7) var(--space-7);
+  display: grid;
+  grid-template-columns: 1fr 336px;
+  gap: 26px;
+}
+
+.vista__actividad {
+  margin-top: var(--space-6);
+}

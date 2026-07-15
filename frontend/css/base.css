@@ -1,0 +1,73 @@
+/* ============================================================
+   base.css — Reset, tipografía base y layout de la página
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--md-background);
+  color: var(--md-on-surface);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+  line-height: 1.4;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Accesibilidad: foco visible y consistente */
+:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Contenedor de la aplicación ---
+   El portal ocupa la ventana completa: sin márgenes ni lienzo.
+   La superficie de la app es la página. */
+.app {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app__vista,
+.app__vista > .tarjeta {
+  min-height: 100vh;
+}
+
+.app__vista > .tarjeta {
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}

@@ -1,0 +1,95 @@
+/* ============================================================
+   responsive.css — Adaptabilidad (Directriz 2 del laboratorio)
+
+   Punto de quiebre principal: 900 px.
+   Por encima, la pantalla es el dashboard con stepper horizontal
+   y panel lateral. Por debajo, el stepper pasa a línea de tiempo
+   vertical (lo conmuta app.js) y las columnas se apilan.
+   ============================================================ */
+
+/* ---------- Laptop: el panel lateral se estrecha ---------- */
+@media (max-width: 1120px) {
+  .vista__cuerpo {
+    grid-template-columns: 1fr 300px;
+  }
+}
+
+/* ---------- Tablet: una sola columna ---------- */
+@media (max-width: 900px) {
+  .vista__cuerpo {
+    grid-template-columns: 1fr;
+  }
+
+  /* Con el stepper ya en vertical, el bloque necesita menos aire */
+  .vista__stepper {
+    padding: var(--space-6) var(--space-7) var(--space-2);
+  }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 640px) {
+  .barra,
+  .vista__cabecera,
+  .vista__stepper,
+  .vista__cuerpo {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  /* La barra superior se apila */
+  .barra {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .vista__cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* El selector de estado se desplaza en lugar de romperse */
+  .selector {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* El contador se apila para no aplastar el número */
+  .contador {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .contador__numero {
+    font-size: 40px;
+  }
+
+  .tramite__titulo {
+    font-size: var(--text-xl);
+  }
+
+  .acciones {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .modal__acciones {
+    flex-direction: column-reverse;
+  }
+
+  .modal__acciones .boton {
+    width: 100%;
+  }
+
+  .notificaciones {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+
+  .toast {
+    max-width: none;
+  }
+}
